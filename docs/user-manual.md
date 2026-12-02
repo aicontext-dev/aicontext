@@ -1,6 +1,6 @@
 # AIContext – User Manual
 
-> Applies to version `0.7.0`.
+> Applies to version `0.8.0`.
 
 ---
 
