@@ -19,7 +19,7 @@ Errors block validation; warnings fail only with `validate --strict`. Incomplete
 Libraries, CLI and tests target `net10.0`; the CLI sets `RollForward=Major`, so newer runtimes run the tool. Out-of-support runtimes are dropped.
 
 ### D7. Trusted Publishing for NuGet
-One verified release commit produces the exact artifacts published by `publish.yml`. Use OIDC, never replace published content; procedure: `RELEASING.md`.
+One verified release commit produces the exact artifacts published by `publish.yml`. Use OIDC, pin actions to commit SHAs, never replace published content; procedure: `RELEASING.md`.
 
 ### D8. Scoped rules and a split export layout
 Split uses native scopes/on-demand loading where supported. Copilot/Claude keep on-demand content inline; Agents/Aider keep all content. Split alone does not bound context size.

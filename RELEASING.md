@@ -68,6 +68,6 @@ This repository cannot verify these, and the workflow does not change them:
 ## Limits
 
 - The binaries and the checksums are not signed. `SHA256SUMS.txt` and `SOURCE.txt` document where they come from; they are not proof of it. The NuGet packages are signed by nuget.org after the push, so their hash differs from the one of the file in the run.
-- External actions are referenced by major version, not by commit SHA.
+- External actions are pinned to commit SHAs, with the version as a comment, and Dependabot proposes their updates monthly (`.github/dependabot.yml`). A dry run skips the two publishing jobs, so an update of `actions/download-artifact` or `NuGet/login` is first run by the next release.
 - The workflow checks that the tag points at the commit of the run, not that this commit is on `main`; step 3 of "How to make a release" has the check to make by hand.
 - What has and has not been run on GitHub is in the previous section.

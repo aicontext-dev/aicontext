@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AIContext.CLI/AIContext.CLI.csproj" />
+    <Project Path="src/AIContext.Spec/AIContext.Spec.csproj" />
+    <Project Path="src/AIContext/AIContext.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AIContext.Tests/AIContext.Tests.csproj" />
+  </Folder>
+</Solution>
