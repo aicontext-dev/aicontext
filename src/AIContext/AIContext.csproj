@@ -3,8 +3,8 @@
     <PackageId>AIContext</PackageId>
     <Version>0.8.0</Version>
     <Authors>aicontext.dev</Authors>
-    <Description>Core library of the AIContext open format standard: schema validation, secret lint and deterministic multi-tool exports for AI coding assistant project context.</Description>
-    <PackageTags>ai;context;copilot;cursor;claude;llm;developer-tools;standard</PackageTags>
+    <Description>Core library of AIContext, an open format and CLI that keeps AI coding instructions in one reviewed source: schema validation, secret lint and deterministic multi-tool exports.</Description>
+    <PackageTags>ai;context;copilot;cursor;claude;llm;developer-tools;agents-md;ai-coding</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/aicontext-dev/aicontext</PackageProjectUrl>
     <RepositoryUrl>https://github.com/aicontext-dev/aicontext</RepositoryUrl>

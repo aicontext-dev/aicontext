@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AIContext – maintain shared AI coding instructions</title>
-  <meta name="description" content="Maintain AI coding instructions in one place. AIContext validates sources, exports to supported tool formats and checks for stale exports in CI. Open source, MIT licensed.">
+  <title>AIContext – keep AI coding instructions in one reviewed source</title>
+  <meta name="description" content="One reviewed source for AI coding instructions: AIContext generates AGENTS.md, CLAUDE.md, Copilot, Cursor and Windsurf files deterministically, never overwrites hand-written files, and fails CI when exports drift. Open source, MIT licensed.">
   <link rel="me" href="https://techhub.social/@mortylen">
   <style>
     body { font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 40px auto; max-width: 900px; line-height: 1.6; padding: 0 16px; color: #111; }
@@ -27,30 +27,41 @@
 </head>
 <body>
   <h1>AIContext</h1>
-  <p class="tagline">Maintain AI coding instructions in one place.<br>Validate them and export to supported tool formats.</p>
+  <p class="tagline"><strong>Keep AI coding instructions in one reviewed source — and let CI prove they're in sync.</strong></p>
+
+  <p>
+    AIContext is an open-source format and CLI. You write your project's AI coding instructions once in
+    <code>.aicontext/</code> (plain Markdown and JSON), and it generates the files that GitHub Copilot, Claude Code,
+    Cursor, Windsurf, Devin, Aider and the tools that read <code>AGENTS.md</code> load.
+  </p>
+  <ul>
+    <li><strong>Safe by default</strong> – never overwrites a hand-written instruction file without <code>--force</code>,
+      and never writes or deletes outside the project (symlinks and junctions included).</li>
+    <li><strong>Faithful scopes</strong> – in the <code>split</code> layout one rule becomes Copilot <code>applyTo</code>,
+      Claude <code>paths</code>, Cursor <code>globs</code> or a Windsurf <code>trigger: glob</code> rule; if a tool cannot
+      express the scope exactly, the export is refused instead of widening the rule.</li>
+    <li><strong>Deterministic, CI-friendly</strong> – the same sources give byte-identical files;
+      <code>aicontext export --check</code> exits with <code>1</code> when generated files are missing or stale.</li>
+    <li><strong>No Node, no account</strong> – a standalone binary or a <code>dotnet tool</code>; validation and export
+      run locally, without model calls.</li>
+  </ul>
+
+  <p><strong>Install</strong> – pick one:</p>
+  <ul>
+    <li>No .NET: <a href="https://github.com/aicontext-dev/aicontext/releases/latest">download the standalone binary</a> for Windows, Linux or macOS.</li>
+    <li>.NET 10 SDK or later: <code>dotnet tool install --global AIContext.CLI</code>, or run it without installing: <code>dnx AIContext.CLI validate</code>.</li>
+    <li>Pinned in a .NET repository: <code>dotnet new tool-manifest</code>, then <code>dotnet tool install AIContext.CLI</code>;
+      CI runs <code>dotnet tool restore</code> and <code>dotnet aicontext export --target all --check</code>.</li>
+  </ul>
+
   <p>
     <strong><a href="https://github.com/aicontext-dev/aicontext/blob/main/demos/01-basics/README.md">Try the small demo</a></strong>
-    &middot; <a href="https://github.com/aicontext-dev/aicontext/issues/31">Report what was confusing</a>
+    &middot; <a href="#alternatives">Alternatives</a>
+    &middot; <a href="https://github.com/aicontext-dev/aicontext/issues/31">Share feedback</a>
   </p>
 
   <p class="status">
-    <a href="./LICENSE">MIT licensed</a>.
-    The specification is a draft (<code>0.1.0-draft</code>) and the tools are <code>0.x</code>, so formats and behavior can still change.
-    See the <a href="./CHANGELOG.md">changelog</a>.
-    <a href="https://github.com/aicontext-dev/aicontext/releases/latest">Download the CLI without .NET</a>.
-  </p>
-
-  <p>
-    AIContext is an open-source format and CLI for maintaining shared project instructions, generating tool-specific files,
-    and checking for stale exports in CI. Keep the source in <code>.aicontext/</code> as plain Markdown and JSON.
-    Validation and export run locally, with no AI account or model calls.
-  </p>
-  <p>
-    It manages instruction files, not agent behavior. If one short hand-written file already works for you, you may not need it.
-  </p>
-  <p>
-    Prefer a quick introduction? <a href="https://vimeo.com/1249768593">Watch the animated overview on Vimeo</a>
-    (1:30, AIContext 0.7.0). This silent, AI-generated animation uses illustrative terminal sequences, not live CLI recordings.
+    <a href="./LICENSE">MIT licensed</a>. Pre-1.0 tooling and a draft specification: read the <a href="#limits">limits</a> before you adopt it.
   </p>
 
   <h2>The problem</h2>
@@ -94,9 +105,9 @@ CLAUDE.md          &lt;- generated
     Work in a separate practice folder.
   </p>
   <p>
-    Prefer watching? <a href="https://vimeo.com/1249775356">Watch the animated demo 01 walkthrough on Vimeo</a> (2:31).
-    This silent, AI-generated animation follows the written guide; terminal sequences are illustrative, not live CLI recordings.
-    Use the written steps to run the demo yourself.
+    Prefer watching? <a href="https://vimeo.com/1249768593">Watch the animated overview</a> (1:30) or the
+    <a href="https://vimeo.com/1249775356">animated demo 01 walkthrough</a> (2:31) on Vimeo. They are illustrations,
+    not recordings (see <a href="#limits">Limits</a>); use the written steps to run the demo yourself.
   </p>
   <p>After copying the sample and downloading the CLI, the workflow is:</p>
 <pre><code>validate -&gt; export -&gt; change one source rule -&gt; check detects drift -&gt; export</code></pre>
@@ -147,7 +158,7 @@ Export completed (2 changed, 0 unchanged).</code></pre>
     <li>Export never writes or deletes outside the project, even through symlinks or junctions, and refuses a <code>context.json</code> that <code>validate</code> rejects.</li>
   </ul>
 
-  <h2>Supported tools and their limits</h2>
+  <h2>Supported tools</h2>
   <table>
     <thead>
       <tr><th>Tool</th><th>Generated file</th><th>Scoped rules (<code>split</code> layout)</th></tr>
@@ -162,16 +173,45 @@ Export completed (2 changed, 0 unchanged).</code></pre>
       <tr><td>Tools that read <code>AGENTS.md</code></td><td><code>AGENTS.md</code></td><td>none; optional nested <code>AGENTS.md</code> per directory</td></tr>
     </tbody>
   </table>
+  <p>Before you choose targets, read the <a href="#limits">limits</a>: some tools read several of these files together, and some read their file only when told to.</p>
+
+  <h2 id="alternatives">Alternatives</h2>
+  <p>AIContext is deliberately narrow. Depending on what you need, something else may fit better:</p>
   <ul>
+    <li><strong>One <code>AGENTS.md</code></strong> – many tools read it directly. If that is enough for you, keep it.</li>
+    <li><strong><a href="https://github.com/dyoshikawa/rulesync">rulesync</a></strong> – many tools, and besides rules also commands, MCP, subagents, skills and hooks; it can import your existing files.</li>
+    <li><strong><a href="https://github.com/intellectronica/ruler">Ruler</a></strong> – many agents, MCP server propagation and nested <code>.ruler/</code> directories.</li>
+  </ul>
+  <p>Choose AIContext when you want:</p>
+  <ul>
+    <li>instruction files only, committed to the repository and checked in CI;</li>
+    <li>hand-written files that are never overwritten without <code>--force</code>;</li>
+    <li>scoped rules that are refused rather than silently widened when a tool cannot express them;</li>
+    <li>an open specification with a JSON Schema and a language-neutral <a href="./conformance/README.md">conformance suite</a>;</li>
+    <li>a <code>dotnet tool</code> and a NuGet library, or a standalone binary.</li>
+  </ul>
+  <p>The descriptions of the other projects summarize their own READMEs as of December 2026; check them for the current state.</p>
+
+  <h2 id="limits">Limits</h2>
+  <ul>
+    <li>AIContext manages instruction files, not agent behavior: it cannot make a tool follow the rules, and validation checks structure, obvious placeholders and likely secrets, not whether the content is useful. If one short hand-written file already works for you, you may not need it.</li>
+    <li>The specification is a draft (<code>0.1.0-draft</code>) and the tools are <code>0.x</code>, so formats and behavior can still change; see the <a href="./CHANGELOG.md">changelog</a>.</li>
     <li>The per-tool rule formats follow the vendors' documentation; they have not yet been verified against every tool in real projects.</li>
     <li>Some tools read several of these files together (for example the Local agent of Copilot in VS Code reads <code>AGENTS.md</code> and <code>CLAUDE.md</code> too). <code>aicontext status</code> shows the context size per tool and these overlaps as an estimate.</li>
     <li>A tool does not always read its file without help: Aider only reads <code>CONVENTIONS.md</code> when you start it with <code>aider --read CONVENTIONS.md</code> (or set <code>read: CONVENTIONS.md</code> in <code>.aider.conf.yml</code>), and some editors have settings for file-based instructions (for example in VS Code with Copilot). See &ldquo;Does my tool read the generated file?&rdquo; in the <a href="./docs/user-manual.md">user manual</a>.</li>
     <li>The secret lint is a heuristic and does not replace a dedicated secret scanner.</li>
+    <li>The standalone binaries are not code-signed; verify them against <code>SHA256SUMS.txt</code> from the same release.</li>
+    <li>The videos are silent, AI-generated animations based on the 0.7.0 documentation; their terminal sequences are illustrative, not recordings of the CLI.</li>
   </ul>
 
   <h2>Install and guides</h2>
 <pre><code>dotnet tool install --global AIContext.CLI
 aicontext --help</code></pre>
+  <p>
+    Without installing (.NET 10 SDK or later): <code>dnx AIContext.CLI validate</code>. Pinned in a repository:
+    <code>dotnet new tool-manifest</code>, <code>dotnet tool install AIContext.CLI</code>, then <code>dotnet aicontext validate</code>;
+    in CI, <code>dotnet tool restore</code>.
+  </p>
   <ul>
     <li><a href="https://github.com/aicontext-dev/aicontext/releases/latest">Download the CLI (no .NET required)</a></li>
     <li><a href="./docs/user-manual.md">User manual</a>: quick start, all commands, CI, recipes, troubleshooting</li>
