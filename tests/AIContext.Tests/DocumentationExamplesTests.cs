@@ -264,8 +264,8 @@ public sealed class DocumentationExamplesTests : IDisposable
         RunDemo(project, 0, "export", "--target", "all", "--check");
     }
 
-    // The CLI projects target net9.0 and net10.0, and `dotnet run` refuses a project that targets several frameworks
-    // unless one is named. CI runs the same form (see validate-aicontext.yml).
+    // The commands name the framework, as CI does (see validate-aicontext.yml), so they keep working when the CLI
+    // project targets more than one framework: `dotnet run` refuses such a project unless one is named.
     [Theory]
     [InlineData("README.md")]
     [InlineData("library/README.md")]

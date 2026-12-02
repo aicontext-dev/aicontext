@@ -82,8 +82,8 @@ jobs:
             bash .github/scripts/release-assets.sh check "$TAG"
           fi
 
-  # The checks of a pull request (strict validation, export check, build, tests on both target frameworks, Linux and
-  # Windows), defined once in pr-checks.yml.
+  # The checks of a pull request (strict validation, export check, build, tests on .NET 10, Linux and Windows), defined
+  # once in pr-checks.yml.
   verify:
     name: Verify
     needs: resolve
@@ -104,14 +104,18 @@ jobs:
 
       - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: |
-            9.0.x
-            10.0.x
+          dotnet-version: "10.0.x"
 
       - name: Pack
         env:
           RELEASE_SHA: ${{ github.sha }}
         run: bash .github/scripts/pack.sh nupkgs
+
+      # Installed only after packing, so the packages are built with the .NET 10 SDK the tests ran on. The smoke test
+      # runs the packed tool on .NET 10 and on .NET 11 and builds a net10.0 and a net11.0 consumer of the library.
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "11.0.x"
 
       - name: Smoke-test the packed packages
         run: bash .github/scripts/smoke-packages.sh nupkgs

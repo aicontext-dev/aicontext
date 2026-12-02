@@ -10,7 +10,7 @@
     <RepositoryUrl>https://github.com/aicontext-dev/aicontext</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <TargetFrameworks>net9.0;net10.0</TargetFrameworks>
+    <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
@@ -19,7 +19,7 @@
     <EmbeddedResource Include="..\..\schema\v1\context.schema.json" LogicalName="context.schema.json" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="JsonSchema.Net" Version="9.6.0" />
+    <PackageReference Include="JsonSchema.Net" Version="9.7.1" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="AIContext.Tests" />

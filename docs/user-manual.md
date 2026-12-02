@@ -69,7 +69,7 @@ What AIContext is **not**: it does not replace documentation or source code, and
 You have two installation options:
 
 - **Standalone binary (recommended, no .NET needed)** – download from a GitHub Release, see Step 1.
-- **.NET tool** – requires the **.NET SDK 9 or 10**. Check with `dotnet --version`.
+- **.NET tool** – requires the **.NET SDK 10 or later** (the tool targets .NET 10 and also runs on newer runtimes). Check with `dotnet --version`.
 
 The language or project type of your repository does not matter – AIContext works with any project (Python, JavaScript, Go, …).
 
@@ -971,7 +971,7 @@ Delete `.aicontext/`. The generated files (`AGENTS.md`, …) remain as ordinary 
 | A rule stayed in the root `AGENTS.md` | the pattern is not an exact existing directory | see `status` (it gives the reason) |
 | `exports.nestedAgents has no effect unless exports.layout is 'split'` | `nestedAgents` without `split` | set `"layout": "split"` |
 | `… contains both 'windsurf' and 'devin'` | Devin also reads `.windsurf/rules` | keep only one |
-| `dotnet tool install` fails | the .NET SDK is missing | install .NET 9 or 10, or use the standalone binary from Releases (Step 1A) |
+| `dotnet tool install` fails | the .NET SDK is missing or older than 10 | install .NET 10 or later, or use the standalone binary from Releases (Step 1A) |
 | `aicontext` is not found after installation | the dotnet tools path is not on `PATH` | open a new terminal; the path is `~/.dotnet/tools` |
 
 ### Diagnostic codes

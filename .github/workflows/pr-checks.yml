@@ -35,9 +35,7 @@ jobs:
 
       - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: |
-            9.0.x
-            10.0.x
+          dotnet-version: "10.0.x"
 
       - name: Build AIContext projects
         run: |
@@ -62,9 +60,7 @@ jobs:
 
       - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: |
-            9.0.x
-            10.0.x
+          dotnet-version: "10.0.x"
 
       # The link and case-sensitivity tests report themselves as skipped when the runner cannot provide what they
       # need. The capabilities listed for the runner are required, so a runner that lacks one fails the job instead

@@ -186,7 +186,7 @@ Extended example:
     "name": "MyApp",
     "description": "B2B e-commerce platform",
     "primaryLanguage": "C#",
-    "stack": [".NET 9", "EF Core", "React", "PostgreSQL"]
+    "stack": [".NET 10", "EF Core", "React", "PostgreSQL"]
   },
   "exports": {
     "targets": ["agents", "copilot", "claude", "cursor", "windsurf", "aider"],
@@ -397,7 +397,7 @@ v0.1 does not define:
 
 B2B e-commerce platform built on .NET and React.
 
-**Tech stack:** .NET 9, EF Core, React 18, PostgreSQL
+**Tech stack:** .NET 10, EF Core, React 18, PostgreSQL
 **Architecture:** Vertical Slice Architecture
 **Testing:** xUnit + Playwright
 ```

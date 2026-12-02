@@ -31,9 +31,10 @@ Format: context, decision, consequence. Newest decisions last.
 **Decision:** Schema violations and missing required files are errors. Missing or empty recommended files and possible secrets are warnings (SPEC 7 and 10). `--strict` turns warnings into errors.
 **Consequence:** Adoption is not blocked by incomplete context, while CI in this repository runs `validate --strict`.
 
-### D6. Multi-target .NET 9 and .NET 10
-**Decision:** All libraries, the tool and the tests target `net9.0;net10.0`.
-**Consequence:** The `dotnet tool` installs on either runtime. CI installs both SDKs.
+### D6. Target the supported .NET LTS (.NET 10); the tool rolls forward
+**Context:** All projects targeted `net9.0;net10.0`, so the `dotnet tool` installed on either runtime, and CI installed and tested both. .NET 9 (STS) reached the end of support on 2026-11-10. .NET 10 (LTS) and .NET 11 (STS) are both supported until 2028-11-14.
+**Decision (2026-12-02):** All libraries, the tool and the tests target `net10.0` only. `AIContext.CLI` sets `<RollForward>Major</RollForward>`: the tool runs on .NET 10 when it is installed, otherwise on the next newer major runtime. A runtime that is out of support is not a target. When the current target reaches the end of support, the next LTS replaces it.
+**Consequence:** The tests run once per OS, on .NET 10. A newer runtime is not tested on every pull request; the release smoke test (`smoke-packages.sh`) runs the packed tool on .NET 11 and builds a `net11.0` consumer of the library, and `pack.sh` checks that the tool's `runtimeconfig.json` keeps `rollForward: Major`. The library no longer ships a `net9.0` build, so a project on .NET 9 cannot use a newer `AIContext` package. The standalone binaries are self-contained and need no runtime.
 
 ### D7. Trusted Publishing for NuGet
 **Decision:** The publish workflow uses OIDC (`NuGet/login`) and no long-lived API key secret.
