@@ -320,3 +320,11 @@ GitHub Pages deployment workflow:
 Expected site URL:
 
 - https://aicontext.dev/
+
+## Support
+
+AIContext is free and MIT licensed. If it is useful to you and you feel like saying thanks,
+you can [buy me a coffee](https://buymeacoffee.com/mortylen); it supports my open-source work
+in general, AIContext included. It is entirely optional and does not buy priority, support or
+features. Feedback in [issue #31](https://github.com/aicontext-dev/aicontext/issues/31),
+bug reports and documentation fixes help just as much.
