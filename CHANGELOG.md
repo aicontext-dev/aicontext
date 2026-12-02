@@ -6,7 +6,18 @@ Versions in this file are **tool/package versions** (`AIContext`, `AIContext.CLI
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-02
+
+This release drops .NET 9, which reached the end of support, prints the code of every error and warning in the CLI, and keeps the dependencies and the GitHub Actions up to date through Dependabot, with every action pinned to a commit SHA. The format does not change: `specVersion` stays `0.1.0`, every `.aicontext/` that was valid for 0.7.0 is valid, and `export` writes the same files byte for byte (compared with 0.7.0 on the demo projects in both layouts and on this repository's context). Read **Upgrade notes** if you run the .NET tool on .NET 9, use the library from a .NET 9 project, or read the output of the CLI in a script.
+
 ### Upgrade notes
+
+```powershell
+dotnet tool update --global AIContext.CLI
+aicontext --version
+aicontext validate
+aicontext export --target all --check
+```
 
 - The .NET tool (`AIContext.CLI`) needs the .NET 10 runtime or a newer one: when .NET 10 is not installed, it rolls forward to the next newer major runtime (for example .NET 11). The standalone binaries need no runtime. On a machine that has only .NET 9, use the standalone binary or stay on 0.7.0.
 - The `AIContext` library is built for `net10.0` only, so a project on .NET 9 cannot reference a newer version.
