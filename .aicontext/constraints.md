@@ -23,7 +23,7 @@ Hard rules. Violating these causes recurring mistakes.
 ### Code structure
 - Behavior belongs in `src/AIContext`. `src/AIContext.CLI` only parses arguments, prints output and sets exit codes. Exports go through `ExportService`, not through steps assembled in a front end.
 - Report every problem as a `Diagnostic` with a code from `DiagnosticCodes`. Never reuse or renumber a code, and add each new one to the diagnostic codes table in `docs/user-manual.md`.
-- New behavior needs xUnit tests in `tests/AIContext.Tests` that pass on both `net9.0` and `net10.0`.
+- New behavior needs xUnit tests in `tests/AIContext.Tests` that pass on `net10.0`.
 
 ### Repository hygiene
 - `notes/` is local-only owner documentation. Never commit or publish it.

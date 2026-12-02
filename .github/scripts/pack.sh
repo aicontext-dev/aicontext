@@ -40,9 +40,9 @@ check_package() {
 
   local required=("README.md")
   if [ "$id" = AIContext.CLI ]; then
-    required+=("tools/net9.0/any/DotnetToolSettings.xml" "tools/net10.0/any/DotnetToolSettings.xml" "tools/net9.0/any/AIContext.CLI.dll" "tools/net10.0/any/AIContext.CLI.dll")
+    required+=("tools/net10.0/any/DotnetToolSettings.xml" "tools/net10.0/any/AIContext.CLI.dll" "tools/net10.0/any/AIContext.CLI.runtimeconfig.json")
   else
-    required+=("lib/net9.0/$id.dll" "lib/net10.0/$id.dll")
+    required+=("lib/net10.0/$id.dll")
   fi
   for entry in "${required[@]}"; do
     if ! printf '%s\n' "$entries" | grep -Fxq "$entry"; then
@@ -50,6 +50,15 @@ check_package() {
       exit 1
     fi
   done
+  # Without roll-forward the tool would not start on a machine that has only a newer runtime (D6).
+  if [ "$id" = AIContext.CLI ]; then
+    local runtimeconfig
+    runtimeconfig="$(unzip -p "$file" tools/net10.0/any/AIContext.CLI.runtimeconfig.json)"
+    if ! printf '%s\n' "$runtimeconfig" | grep -Eq '"rollForward": *"Major"'; then
+      echo "::error::$id $version: the tool's runtimeconfig.json does not set rollForward to Major."
+      exit 1
+    fi
+  fi
   echo "$id $version: packed and checked."
 }
 

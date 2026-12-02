@@ -162,7 +162,7 @@ aicontext validate
 
 ## Validation
 
-Local validation command (from the repository root, without installing the tool). The CLI targets both `net9.0` and `net10.0`, so `dotnet run` needs the framework to run (`-f net9.0` works as well):
+Local validation command (from the repository root, without installing the tool; needs the .NET 10 SDK). The command names the framework, as CI does:
 
 ```powershell
 dotnet run --project src/AIContext.CLI -f net10.0 -- validate --strict
@@ -173,7 +173,7 @@ CI workflows:
 - [validate-aicontext.yml](./.github/workflows/validate-aicontext.yml)
 - [pr-checks.yml](./.github/workflows/pr-checks.yml)
 
-Test command (runs the tests on both frameworks):
+Test command (runs the tests on .NET 10):
 
 ```powershell
 dotnet test tests/AIContext.Tests/AIContext.Tests.csproj -c Release
@@ -197,7 +197,7 @@ Verify the download against `SHA256SUMS.txt` from the same release. The binaries
 
 ### .NET tool
 
-If you already have the .NET SDK:
+If you already have the .NET SDK (10 or later):
 
 ```powershell
 dotnet tool install --global AIContext.CLI

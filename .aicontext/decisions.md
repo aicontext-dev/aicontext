@@ -15,8 +15,8 @@ Require the generated header or explicit `--force` to protect hand-written files
 ### D5. Validation is warn-by-default, strict on demand
 Errors block validation; warnings fail only with `validate --strict`. Incomplete context need not block adoption.
 
-### D6. Multi-target .NET 9 and .NET 10
-Libraries, CLI and tests target both runtimes, so either can run the tool.
+### D6. Target the supported .NET LTS (.NET 10); the tool rolls forward
+Libraries, CLI and tests target `net10.0`; the CLI sets `RollForward=Major`, so newer runtimes run the tool. Out-of-support runtimes are dropped.
 
 ### D7. Trusted Publishing for NuGet
 One verified release commit produces the exact artifacts published by `publish.yml`. Use OIDC, never replace published content; procedure: `RELEASING.md`.

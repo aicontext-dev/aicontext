@@ -6,6 +6,16 @@ Versions in this file are **tool/package versions** (`AIContext`, `AIContext.CLI
 
 ## [Unreleased]
 
+### Upgrade notes
+
+- The .NET tool (`AIContext.CLI`) needs the .NET 10 runtime or a newer one: when .NET 10 is not installed, it rolls forward to the next newer major runtime (for example .NET 11). The standalone binaries need no runtime. On a machine that has only .NET 9, use the standalone binary or stay on 0.7.0.
+- The `AIContext` library is built for `net10.0` only, so a project on .NET 9 cannot reference a newer version.
+
+### Changed
+
+- **.NET 9 is no longer a target: everything targets .NET 10 (LTS), and the tool rolls forward to newer runtimes.** .NET 9 reached the end of support on 2026-11-10, so `AIContext`, `AIContext.CLI`, `AIContext.Spec` and the tests target `net10.0` instead of `net9.0;net10.0` (D6 in [Project decisions](./docs/decisions.md)). `AIContext.CLI` sets `RollForward=Major`: the tool runs on .NET 10 when it is installed, otherwise on the next newer major runtime. CI builds and tests on .NET 10 only, so the tests run once per OS. The packages are still packed with the .NET 10 SDK; the release smoke test runs the packed tool on .NET 10 and on .NET 11 and builds a `net10.0` and a `net11.0` consumer of the library, and `pack.sh` checks that the tool's `runtimeconfig.json` sets `rollForward` to `Major`. The standalone binaries (self-contained, built for `net10.0`) are unchanged. `AIContext.Spec` keeps its version `0.3.0`, so the retargeted build is published only with its next version. The examples of SPEC that named `.NET 9` as a project's stack now name `.NET 10`; the format is unchanged.
+- `JsonSchema.Net` updated from 9.6.0 to 9.7.1 (with it `JsonPointer.Net` 7.1.0 and `Json.More.Net` 3.1.0; no new dependency).
+
 ### Documentation
 
 - Added three copyable, source-only demos using the pinned 0.7.0 CLI: two-target drift, scoped/on-demand layouts, and strict validation with a read-only CI workflow. Demo scenarios are covered by documentation tests and linked from the README and website; GitHub Pages includes the sample files.
