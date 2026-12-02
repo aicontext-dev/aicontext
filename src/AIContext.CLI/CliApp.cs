@@ -9,6 +9,7 @@ public sealed class CliApp
     private const string CanonicalSchemaUrl = ContextSchema.CanonicalUrl;
     private const string ExpectedSpecVersion = "0.1.0";
     private const int MaxListedInstructionFiles = 10;
+    private const string DiagnosticCodesUrl = "https://github.com/aicontext-dev/aicontext/blob/main/docs/user-manual.md#diagnostic-codes";
 
     private static readonly string[] SupportedTargets = ExportTargets.Names.ToArray();
 
@@ -55,6 +56,7 @@ public sealed class CliApp
     private readonly TextWriter _out;
     private readonly TextWriter _err;
     private readonly string _workingDirectory;
+    private bool _diagnosticsWritten;
 
     private CliApp(TextWriter output, TextWriter error, string workingDirectory)
     {
@@ -104,13 +106,21 @@ public sealed class CliApp
             return 1;
         }
 
-        return command.Name switch
+        var exitCode = command.Name switch
         {
             "init" => RunInit(values),
             "validate" => RunValidate(values),
             "export" => RunExport(values),
             _ => RunStatus(values)
         };
+
+        // Once per command, after its last line: on the stream of the result, where a failure is read.
+        if (_diagnosticsWritten)
+        {
+            (exitCode == 0 ? _out : _err).WriteLine($"Diagnostic codes: {DiagnosticCodesUrl}");
+        }
+
+        return exitCode;
     }
 
     private int RunInit(Dictionary<string, string?> options)
@@ -189,19 +199,13 @@ public sealed class CliApp
         var strict = IsTrue(options, "strict");
         var validationResult = ContextValidator.ValidateDirectory(basePath, CanonicalSchemaUrl);
 
-        foreach (var warning in validationResult.Warnings)
+        foreach (var warning in validationResult.Diagnostics.Where(d => !d.IsError))
         {
-            _out.WriteLine($"WARNING: {warning}");
+            WriteDiagnostic(_out, warning);
         }
 
         var failureCount = validationResult.Errors.Count + (strict ? validationResult.Warnings.Count : 0);
-        if (validationResult.Errors.Count > 0)
-        {
-            foreach (var error in validationResult.Errors)
-            {
-                _err.WriteLine($"ERROR: {error}");
-            }
-        }
+        WriteErrors(validationResult.Diagnostics);
 
         if (failureCount > 0)
         {
@@ -329,7 +333,7 @@ public sealed class CliApp
     {
         foreach (var diagnostic in diagnostics.Where(d => d.Code == DiagnosticCodes.OrphanedTargetExport))
         {
-            _out.WriteLine($"WARNING: {diagnostic.Message}");
+            WriteDiagnostic(_out, diagnostic);
         }
     }
 
@@ -337,8 +341,15 @@ public sealed class CliApp
     {
         foreach (var diagnostic in diagnostics.Where(d => d.IsError))
         {
-            _err.WriteLine($"ERROR: {Describe(diagnostic)}");
+            WriteDiagnostic(_err, diagnostic);
         }
+    }
+
+    // Like a compiler ("ERROR AIC4101: ..."): the stable code comes first, so it can be looked up in the user manual.
+    private void WriteDiagnostic(TextWriter writer, Diagnostic diagnostic)
+    {
+        writer.WriteLine($"{(diagnostic.IsError ? "ERROR" : "WARNING")} {diagnostic.Code}: {Describe(diagnostic)}");
+        _diagnosticsWritten = true;
     }
 
     // The library words a missing target neutrally; the CLI names its own option.

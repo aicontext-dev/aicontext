@@ -290,9 +290,52 @@ public sealed class CliAppTests : IDisposable
         var strict = Run("validate", "--strict");
 
         Assert.Equal(0, plain.ExitCode);
-        Assert.Contains("WARNING: Placeholder text in .aicontext/constraints.md:3", plain.Output);
+        Assert.Contains("WARNING AIC1107: Placeholder text in .aicontext/constraints.md:3", plain.Output);
         Assert.Equal(1, strict.ExitCode);
         Assert.Contains("treated as errors", strict.Error);
+    }
+
+    private const string CodesLink = "Diagnostic codes: https://github.com/aicontext-dev/aicontext/blob/main/docs/user-manual.md#diagnostic-codes";
+
+    private static int CountOf(string text, string value) => text.Split(value).Length - 1;
+
+    [Fact]
+    public void Validate_OnlyWarnings_PrintsTheCodesLinkOnceOnStandardOutput()
+    {
+        InitProject();
+
+        var result = Run("validate");
+
+        Assert.Equal(0, result.ExitCode);
+        Assert.Contains("WARNING AIC1105: Recommended file missing: .aicontext/architecture.md.", result.Output);
+        Assert.Equal(1, CountOf(result.Output, CodesLink));
+        Assert.Equal(string.Empty, result.Error);
+    }
+
+    [Fact]
+    public void Validate_Errors_PrintsTheCodesLinkOnceAfterTheSummaryOnStandardError()
+    {
+        InitProject();
+        WriteContext("""{ "specVersion": "0.1.0", "project": { "name": "demo" }, "bogus": true }""");
+
+        var result = Run("validate");
+
+        Assert.Equal(1, result.ExitCode);
+        Assert.Contains("ERROR AIC1004: context.json", result.Error);
+        Assert.Equal(1, CountOf(result.Error, CodesLink));
+        Assert.EndsWith(CodesLink, result.Error.TrimEnd());
+        Assert.DoesNotContain(CodesLink, result.Output);
+    }
+
+    [Fact]
+    public void Export_NothingToReport_DoesNotPrintTheCodesLink()
+    {
+        InitProject();
+
+        var result = Run("export", "--target", "agents");
+
+        Assert.Equal(0, result.ExitCode);
+        Assert.DoesNotContain("Diagnostic codes:", result.Output + result.Error);
     }
 
     [Fact]
@@ -505,7 +548,7 @@ public sealed class CliAppTests : IDisposable
         var result = Run("export", "--target", "agents");
 
         Assert.Equal(1, result.ExitCode);
-        Assert.Contains("ERROR: context.json /specVersion:", result.Error);
+        Assert.Contains("ERROR AIC1004: context.json /specVersion:", result.Error);
         Assert.Contains("No files were written", result.Error);
         Assert.False(File.Exists(PathOf("AGENTS.md")));
     }
@@ -532,7 +575,7 @@ public sealed class CliAppTests : IDisposable
         var result = Run("status");
 
         Assert.Equal(1, result.ExitCode);
-        Assert.Contains("ERROR: context.json", result.Error);
+        Assert.Contains("ERROR AIC1004: context.json", result.Error);
     }
 
     [Fact]
@@ -555,7 +598,7 @@ public sealed class CliAppTests : IDisposable
         var result = Run("export", "--target", "nope");
 
         Assert.Equal(1, result.ExitCode);
-        Assert.Contains("ERROR: Unsupported export target 'nope'", result.Error);
+        Assert.Contains("ERROR AIC4001: Unsupported export target 'nope'", result.Error);
         Assert.Contains("No files were written", result.Error);
     }
 
@@ -603,7 +646,7 @@ public sealed class CliAppTests : IDisposable
         var result = Run("status", "--layout", "wide");
 
         Assert.Equal(1, result.ExitCode);
-        Assert.Contains("ERROR: Unsupported layout 'wide'", result.Error);
+        Assert.Contains("ERROR AIC4005: Unsupported layout 'wide'", result.Error);
     }
 
     [Fact]
@@ -675,7 +718,7 @@ public sealed class CliAppTests : IDisposable
         }
 
         Assert.Equal(1, result.ExitCode);
-        Assert.Contains("ERROR: ", result.Error);
+        Assert.Contains("ERROR AIC4106: ", result.Error);
         Assert.Contains("copilot-instructions.md cannot be written", result.Error);
         Assert.Contains("No files were written", result.Error);
         Assert.Contains("Blocked (copilot)", result.Output);

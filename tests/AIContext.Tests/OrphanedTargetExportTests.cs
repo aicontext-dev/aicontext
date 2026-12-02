@@ -165,7 +165,7 @@ public sealed class OrphanedTargetExportTests : IDisposable
         var exitCode = CliApp.Run(["export", "--target", "all", "--check"], output, error, _project);
 
         Assert.Equal(0, exitCode);
-        Assert.Contains("WARNING: Target 'agents' is not exported", output.ToString());
+        Assert.Contains("WARNING AIC4201: Target 'agents' is not exported", output.ToString());
         Assert.Contains("Export is up to date.", output.ToString());
         Assert.Equal(string.Empty, error.ToString());
     }
@@ -180,6 +180,6 @@ public sealed class OrphanedTargetExportTests : IDisposable
         var exitCode = CliApp.Run(["status"], output, error, _project);
 
         Assert.Equal(0, exitCode);
-        Assert.Contains("WARNING: Target 'claude' is not exported", output.ToString());
+        Assert.Contains("WARNING AIC4201: Target 'claude' is not exported", output.ToString());
     }
 }
