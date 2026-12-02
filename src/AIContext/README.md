@@ -1,6 +1,6 @@
 # AIContext
 
-Core library of the [AIContext](https://github.com/aicontext-dev/aicontext) open format standard for AI coding assistant project context.
+Core library of [AIContext](https://github.com/aicontext-dev/aicontext), an open format and CLI that keeps AI coding instructions in one reviewed source and exports them to the files each tool reads.
 
 It contains the logic behind the `aicontext` CLI so it can be reused in other tools:
 

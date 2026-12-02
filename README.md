@@ -1,31 +1,34 @@
-# aicontext
+# AIContext
 
-> Maintain AI coding instructions in one place.
-> Validate them and export to supported tool formats.
+**Keep AI coding instructions in one reviewed source — and let CI prove they're in sync.**
+
+AIContext is an open-source format and CLI. You write your project's AI coding
+instructions once in `.aicontext/` (plain Markdown and JSON), and it generates
+the files that GitHub Copilot, Claude Code, Cursor, Windsurf, Devin, Aider and
+the tools that read `AGENTS.md` load.
+
+- **Safe by default** – never overwrites a hand-written instruction file without
+  `--force`, and never writes or deletes outside the project (symlinks and
+  junctions included).
+- **Faithful scopes** – in the `split` layout one rule becomes Copilot `applyTo`,
+  Claude `paths`, Cursor `globs` or a Windsurf `trigger: glob` rule; if a tool
+  cannot express the scope exactly, the export is refused instead of widening the rule.
+- **Deterministic, CI-friendly** – the same sources give byte-identical files;
+  `aicontext export --check` exits with `1` when generated files are missing or stale.
+- **No Node, no account** – a standalone binary or a `dotnet tool`; validation
+  and export run locally, without model calls.
+
+**Install** – pick one:
+
+- No .NET: [download the standalone binary](https://github.com/aicontext-dev/aicontext/releases/latest) for Windows, Linux or macOS.
+- .NET 10 SDK or later: `dotnet tool install --global AIContext.CLI`, or run it without installing: `dnx AIContext.CLI validate`.
+- Pinned in a .NET repository: `dotnet new tool-manifest`, then `dotnet tool install AIContext.CLI`; CI runs `dotnet tool restore` and `dotnet aicontext export --target all --check`.
 
 **[Try the small demo](./demos/01-basics/README.md)** ·
-[Report what was confusing](https://github.com/aicontext-dev/aicontext/issues/31)
+[Alternatives](#alternatives) ·
+[Share feedback](https://github.com/aicontext-dev/aicontext/issues/31)
 
-**[MIT licensed](./LICENSE) · Draft specification (`0.1.0-draft`) · Pre-1.0 tooling.**
-[Download the CLI without .NET](https://github.com/aicontext-dev/aicontext/releases/latest).
-
-## What is this?
-
-AIContext is an open-source format and CLI for maintaining shared project
-instructions, generating tool-specific files, and checking for stale exports
-in CI. Keep the source in `.aicontext/` as plain Markdown and JSON.
-Validation and export run locally, with no AI account or model calls.
-
-It manages instruction files, not agent behavior. If one short hand-written
-file already works for you, you may not need it.
-
-Supported export formats include `AGENTS.md`, GitHub Copilot, Cursor,
-Claude Code, Windsurf, Devin and Aider. See the [limits below](#supported-tools-and-their-limits)
-before choosing targets.
-
-Prefer a quick introduction? [Watch the animated overview on Vimeo](https://vimeo.com/1249768593)
-(1:30, AIContext 0.7.0). This silent, AI-generated animation uses illustrative
-terminal sequences, not live CLI recordings.
+[MIT licensed](./LICENSE). Pre-1.0 tooling and a draft specification: read the [limits](#limits) before you adopt it.
 
 ## The problem
 
@@ -52,6 +55,8 @@ The output is deterministic (no timestamps, always LF), so unchanged sources pro
 Start with the [Windows/Linux demo](./demos/01-basics/README.md). It includes
 a ready-to-copy sample and a pinned standalone CLI, so you do not need Git,
 the .NET SDK or an AI account. Work in a separate practice folder.
+Prefer watching first? There is an [animated overview on Vimeo](https://vimeo.com/1249768593)
+(1:30; an illustration, not a recording, see [Limits](#limits)).
 
 After copying the sample and downloading the CLI, the workflow is:
 
@@ -82,7 +87,7 @@ that changes nothing. These targets demonstrate file synchronization; some
 tools can load both files, so this is not a universal configuration recommendation.
 
 Continue with [scoped rules or CI checks](./demos/README.md).
-For your own project, see [installation](#cli-mvp) and the [user manual](./docs/user-manual.md).
+For your own project, see [installation](#cli) and the [user manual](./docs/user-manual.md).
 
 ## Is it for you?
 
@@ -107,7 +112,7 @@ AIContext protects hand-written instruction files by default.
 - `aicontext init` lists the hand-written instruction files it finds, and `aicontext export --dry-run` shows what would change. The user manual has a step-by-step migration recipe (chapter 11, B); git keeps your originals.
 - Export never writes or deletes outside the project, even through symlinks or junctions, never reads a source of `.aicontext/` from outside it, and refuses a `context.json` that `validate` rejects.
 
-## Supported tools and their limits
+## Supported tools
 
 | Tool | Generated file | Scoped rules (`split` layout) |
 |---|---|---|
@@ -119,13 +124,38 @@ AIContext protects hand-written instruction files by default.
 | Aider | `CONVENTIONS.md` | none (one file) |
 | Tools that read `AGENTS.md` | `AGENTS.md` | none; optional nested `AGENTS.md` per directory |
 
-Limits to know about:
+Before you choose targets, read the [limits](#limits): some tools read several of these files together, and some read their file only when told to.
 
+## Alternatives
+
+AIContext is deliberately narrow. Depending on what you need, something else may fit better:
+
+- **One `AGENTS.md`** – many tools read it directly. If that is enough for you, keep it.
+- **[rulesync](https://github.com/dyoshikawa/rulesync)** – many tools, and besides rules also commands,
+  MCP, subagents, skills and hooks; it can import your existing files.
+- **[Ruler](https://github.com/intellectronica/ruler)** – many agents, MCP server propagation and
+  nested `.ruler/` directories.
+
+Choose AIContext when you want:
+
+- instruction files only, committed to the repository and checked in CI;
+- hand-written files that are never overwritten without `--force`;
+- scoped rules that are refused rather than silently widened when a tool cannot express them;
+- an open specification with a JSON Schema and a language-neutral [conformance suite](./conformance/README.md);
+- a `dotnet tool` and a NuGet library, or a standalone binary.
+
+The descriptions of the other projects summarize their own READMEs as of December 2026; check them for the current state.
+
+## Limits
+
+- AIContext manages instruction files, not agent behavior: it cannot make a tool follow the rules, and validation checks structure, obvious placeholders and likely secrets, not whether the content is useful. If one short hand-written file already works for you, you may not need it.
+- The specification is a draft (`0.1.0-draft`) and the tools are `0.x`, so formats and behavior can still change; see the [CHANGELOG](./CHANGELOG.md).
 - The per-tool rule formats follow the vendors' documentation; they have not yet been verified against every tool in real projects.
 - Some tools read several of these files together (for example the Local agent of Copilot in VS Code reads `AGENTS.md` and `CLAUDE.md` too). `aicontext status` shows the context size per tool and these overlaps as an estimate.
 - A tool does not always read its file without help: Aider only reads `CONVENTIONS.md` when you start it with `aider --read CONVENTIONS.md` (or set `read: CONVENTIONS.md` in `.aider.conf.yml`), and some editors have settings for file-based instructions (for example in VS Code with Copilot). See "Does my tool read the generated file?" in the [user manual](./docs/user-manual.md).
 - The secret lint is a heuristic and does not replace a dedicated secret scanner. More on what the tool does and does not protect against: [Security model and limits](./docs/user-manual.md#security-model-and-limits) and [SECURITY.md](./SECURITY.md).
-- The specification is a draft (`0.1.0-draft`) and the tools are `0.x`, so formats and behavior can still change; see the [CHANGELOG](./CHANGELOG.md).
+- The standalone binaries are not code-signed; verify them against `SHA256SUMS.txt` (see [CLI](#cli)).
+- The videos are silent, AI-generated animations based on the 0.7.0 documentation; their terminal sequences are illustrative, not recordings of the CLI.
 
 ## Specification
 
@@ -179,7 +209,7 @@ Test command (runs the tests on .NET 10):
 dotnet test tests/AIContext.Tests/AIContext.Tests.csproj -c Release
 ```
 
-## CLI (MVP)
+## CLI
 
 ### Standalone binary (no .NET required)
 
@@ -213,6 +243,20 @@ Run:
 
 ```powershell
 aicontext --help
+```
+
+Run it without installing (.NET 10 SDK or later; the first run asks before it downloads the package, `-y` answers yes). `--version` belongs to `dnx` itself, so the tool's version is `dnx AIContext.CLI -- --version`:
+
+```powershell
+dnx AIContext.CLI validate
+```
+
+Pin the version in a .NET repository with a local tool manifest, and commit the manifest that `dotnet new tool-manifest` creates; in CI, `dotnet tool restore` installs exactly that version:
+
+```powershell
+dotnet new tool-manifest
+dotnet tool install AIContext.CLI
+dotnet aicontext validate
 ```
 
 Quickstart (full guide: [User manual](./docs/user-manual.md)):
