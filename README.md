@@ -18,6 +18,10 @@ the tools that read `AGENTS.md` load.
 - **No Node, no account** – a standalone binary or a `dotnet tool`; validation
   and export run locally, without model calls.
 
+![Terminal: aicontext export creates AGENTS.md and the Copilot instructions; after one rule changes, export --check reports both files out of date with exit code 1; export updates them and git diff --stat shows the change in the source and in both files](docs/assets/demo-drift.gif)
+
+<sub>A real terminal session with aicontext 0.8.0 on Ubuntu: the commands are typed by [a script](./docs/assets/demo-drift.sh) and their output is not edited.</sub>
+
 **Install** – pick one:
 
 - No .NET: [download the standalone binary](https://github.com/aicontext-dev/aicontext/releases/latest) for Windows, Linux or macOS.

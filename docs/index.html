@@ -23,6 +23,9 @@
     .cols > div { flex: 1 1 300px; }
     a { color: #0969da; text-decoration: none; }
     a:hover { text-decoration: underline; }
+    img { max-width: 100%; height: auto; }
+    .recording { margin: 16px 0 4px; }
+    .caption { color: #555; font-size: 0.9em; margin-top: 0; }
   </style>
 </head>
 <body>
@@ -45,6 +48,15 @@
     <li><strong>No Node, no account</strong> – a standalone binary or a <code>dotnet tool</code>; validation and export
       run locally, without model calls.</li>
   </ul>
+
+  <p class="recording">
+    <img src="./assets/demo-drift.gif" width="886" height="605"
+      alt="Terminal: aicontext export creates AGENTS.md and the Copilot instructions; after one rule changes, export --check reports both files out of date with exit code 1; export updates them and git diff --stat shows the change in the source and in both files">
+  </p>
+  <p class="caption">
+    A real terminal session with aicontext 0.8.0 on Ubuntu: the commands are typed by
+    <a href="https://github.com/aicontext-dev/aicontext/blob/main/docs/assets/demo-drift.sh">a script</a> and their output is not edited.
+  </p>
 
   <p><strong>Install</strong> – pick one:</p>
   <ul>

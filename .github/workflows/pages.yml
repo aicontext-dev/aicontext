@@ -41,7 +41,9 @@ jobs:
           mkdir -p _site/spec
           mkdir -p _site/docs
           mkdir -p _site/schema/v1
+          mkdir -p _site/assets
           cp docs/index.html _site/index.html
+          cp docs/assets/*.gif _site/assets/
           cp docs/CNAME _site/CNAME
           cp docs/spec/index.html _site/spec/index.html
           cp docs/user-manual.md _site/user-manual.md
