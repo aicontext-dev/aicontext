@@ -16,7 +16,7 @@ anything just to follow the local steps.
 
 ## 1. Prepare a fresh practice folder
 
-Use the **0.7.0 standalone CLI** from [demo 01](../01-basics/README.md).
+Use the **0.8.0 standalone CLI** from [demo 01](../01-basics/README.md).
 
 1. Outside this repository, create `aicontext-ci-practice`. Choose another name
    if it already exists.
@@ -226,7 +226,7 @@ in your copied project. Its steps do the following:
 | Step | Purpose |
 |---|---|
 | Check out the project | Read the files in the pull request |
-| Install pinned AIContext CLI | Download the Linux x64 0.7.0 archive, verify its pinned SHA-256, and extract it into the runner's temporary directory |
+| Install pinned AIContext CLI | Download the Linux x64 0.8.0 archive, verify its pinned SHA-256, and extract it into the runner's temporary directory |
 | Validate source instructions | Run `validate --strict` |
 | Check generated instructions | Run `export --target all --check`, without updating anything |
 
@@ -271,7 +271,7 @@ For more options, see [using AIContext in CI](../../docs/user-manual.md#10-using
 Return to the [demo catalog](../README.md), or compare the
 [scoped-rules demo](../02-scoped-rules/README.md).
 
-Verified with CLI 0.7.0 on Windows x64 (PowerShell 5.1) and Ubuntu 24.04 x64
-(Bash, WSL2), rechecked on 2026-11-15. The workflow YAML and its exact install/check
+Verified with CLI 0.8.0 on Windows x64 (PowerShell 5.1) and Ubuntu 24.04 x64
+(Bash, WSL2), rechecked on 2026-12-02. The workflow YAML and its exact install/check
 commands were verified locally on Ubuntu/WSL; a hosted GitHub Actions run
 was not performed.

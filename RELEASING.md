@@ -37,15 +37,19 @@ Without **Publish**, and on pull requests that change release files, the workflo
 
 ## What has been run, and what has not
 
-State on 2026-11-12, after the release of 0.7.0, the first one made with this workflow. Run numbers are those of the Actions page of the workflow.
+State on 2026-12-02, after the release of 0.8.0, the second one made with this workflow. Run numbers are those of the Actions page of the workflow.
 
+- **Release 0.8.0, started from the tag `v0.8.0`** on the merge commit of the release pull request.
+  - Rehearsal (Publish unticked, run 15): every job succeeded, the two publishing jobs were skipped.
+  - Release (Publish ticked, run 16): every job succeeded at the first attempt. It was the first release with the actions pinned to commit SHAs (so the first run of the pinned `actions/download-artifact` and `NuGet/login`) and the first that smoke-tested the packed tool and library on .NET 11 as well as on .NET 10.
+  - Checked afterwards: the release is the latest one and has the seven assets; `SOURCE.txt` names `v0.8.0` and the commit of the tag, which is the commit of `main`; the downloaded `aicontext-win-x64.zip` and `aicontext-linux-x64.tar.gz` match `SHA256SUMS.txt`, and the Windows binary reports 0.8.0; `AIContext` and `AIContext.CLI` 0.8.0 are on nuget.org and `dotnet tool install AIContext.CLI --version 0.8.0` works; `AIContext.Spec` was not pushed again (0.3.0 stayed its newest version).
 - **Release 0.7.0, started from the tag `v0.7.0`.**
   - Rehearsal (Publish unticked, run 10): every job succeeded, the two publishing jobs were skipped.
   - Release (Publish ticked, run 11), first attempt: `resolve`, `verify`, the pack and smoke test of the packages and four of the five binaries succeeded. `Build osx-arm64` never got a macOS runner (no step started) and was cancelled after about 15 minutes, so `upload-assets` and `publish-nuget` were skipped and nothing was attached or pushed.
   - Second attempt ("Re-run failed jobs"): only `Build osx-arm64` ran again (under a minute), reusing the artifacts of the first attempt, and then `upload-assets` and `publish-nuget` succeeded.
   - Checked afterwards: the release has the seven assets; `SOURCE.txt` names `v0.7.0` and the commit of the tag; the downloaded `aicontext-win-x64.zip` matches `SHA256SUMS.txt` and reports 0.7.0; `AIContext` and `AIContext.CLI` 0.7.0 are on nuget.org, `dotnet tool install AIContext.CLI --version 0.7.0` works, and `AIContext.Spec` was not pushed again (0.3.0 stayed its newest version). So the attachment of the assets, the Trusted Publishing login in `publish-nuget` and the push have been run on GitHub, and so has a rerun after a cancelled job.
-- **Dry runs on pull requests** (no Publish) passed for pull requests #20, #25 and #27. A pull request is not started from a tag, so the tag checks and the check of the release were exercised only by the rehearsal.
-- **Not run on GitHub**: the paths that stop or recover a release. A run stopped by an existing release asset or an existing NuGet version, a tag that moved after the run started, and a partly published NuGet version have been tested only by the scripts in `.github/scripts/`, locally on Linux and Windows against stand-ins for nuget.org and GitHub. The binaries of the other platforms were smoke-tested by the workflow on their own runners, and only the Windows archive was also downloaded and started by hand.
+- **Dry runs on pull requests** (no Publish) passed for pull requests #20, #25, #27, #35, #36 and #39. In #36 and #39 the job `Build osx-arm64` got no macOS runner for 15 minutes and was cancelled, as in the first attempt of the 0.7.0 release; a second attempt passed. A pull request is not started from a tag, so the tag checks and the check of the release were exercised only by the rehearsals.
+- **Not run on GitHub**: the paths that stop or recover a release. A run stopped by an existing release asset or an existing NuGet version, a tag that moved after the run started, and a partly published NuGet version have been tested only by the scripts in `.github/scripts/`, locally on Linux and Windows against stand-ins for nuget.org and GitHub. The binaries of the other platforms were smoke-tested by the workflow on their own runners; the Windows x64 archive was also downloaded and started by hand, and for 0.8.0 the Linux x64 archive as well (on Ubuntu 24.04 under WSL, running the demos).
 
 Update this section when a release shows something new.
 

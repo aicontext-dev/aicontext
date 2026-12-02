@@ -15,7 +15,7 @@ the demo yourself.
 ## 1. Prepare a fresh practice folder
 
 If needed, [download the repository and CLI as in demo 01](../01-basics/README.md#1-copy-the-sample-project).
-Use the **0.7.0 standalone CLI**, not a build of this repository.
+Use the **0.8.0 standalone CLI**, not a build of this repository.
 
 1. Outside the repository, create `aicontext-scoped-practice`. Choose a different
    name if it already exists.
@@ -266,6 +266,6 @@ before using more complex patterns.
 Next: [catch unfinished context and stale exports in CI](../03-ci-drift-check/README.md),
 or return to the [demo catalog](../README.md).
 
-Verified with CLI 0.7.0 on Windows x64 (PowerShell 5.1) and Ubuntu 24.04 x64
-(Bash, WSL2), rechecked on 2026-11-15. The preview preserved existing file contents and
+Verified with CLI 0.8.0 on Windows x64 (PowerShell 5.1) and Ubuntu 24.04 x64
+(Bash, WSL2), rechecked on 2026-12-02. The preview preserved existing file contents and
 modification times, and the final exports were identical across platforms.

@@ -19,7 +19,7 @@ and a terminal: **PowerShell on Windows** or **Bash on Linux**.
 No Git, .NET SDK, or AI account is needed. There is no application to build.
 
 The steps are shared. Where a command differs, use only the block for your
-operating system. The demo uses the **0.7.0 standalone CLI** and does not
+operating system. The demo uses the **0.8.0 standalone CLI** and does not
 change your PATH or install a global tool.
 
 ## 1. Copy the sample project
@@ -55,7 +55,7 @@ run `init`**. There are deliberately no generated instruction files yet.
 
 ## 2. Download the CLI
 
-Open the [0.7.0 release page](https://github.com/aicontext-dev/aicontext/releases/tag/v0.7.0).
+Open the [0.8.0 release page](https://github.com/aicontext-dev/aicontext/releases/tag/v0.8.0).
 Under **Assets**, download the archive for your system:
 
 | System | Archive |
@@ -109,7 +109,7 @@ Check the version:
 On either system, you should see:
 
 ```text
-aicontext 0.7.0
+aicontext 0.8.0
 Specification version: 0.1.0
 ```
 
@@ -162,6 +162,8 @@ configuration to try it.
 You should see `AIContext validation passed (Core profile).`
 Two warnings about missing `architecture.md` and `decisions.md` are expected:
 those are recommended files that this small example does not need.
+Each warning starts with its code (`WARNING AIC1105: …`), and the last line
+links to the list of codes.
 Validation checks structure and obvious placeholders, not whether an AI agent
 will follow your rules.
 
@@ -397,7 +399,7 @@ or [report what was confusing](https://github.com/aicontext-dev/aicontext/issues
 Do not post private code, personal paths, or secrets. Security reports belong
 in the [private reporting channel](../../SECURITY.md), not a public issue.
 
-Verified with CLI 0.7.0 on Windows x64 (PowerShell 5.1) and Ubuntu 24.04 x64
-(Bash, WSL2), rechecked on 2026-11-15. Technical checks confirmed that the stale check
+Verified with CLI 0.8.0 on Windows x64 (PowerShell 5.1) and Ubuntu 24.04 x64
+(Bash, WSL2), rechecked on 2026-12-02. Technical checks confirmed that the stale check
 wrote nothing and the repeated export preserved file contents and modification
 times. The Linux arm64 archive is available, but was not tested for this demo.
