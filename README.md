@@ -150,6 +150,10 @@ Choose AIContext when you want:
 
 The descriptions of the other projects summarize their own READMEs as of December 2026; check them for the current state.
 
+## Related projects
+
+- [Unplugged Manual](https://github.com/mortylen/unplugged-manual) – prompts and templates that make your AI agent write a short developer manual for people: one that still works without AI, internet or the original author. AIContext keeps the instructions for the agent; Unplugged Manual covers the person who has to work without one.
+
 ## Limits
 
 - AIContext manages instruction files, not agent behavior: it cannot make a tool follow the rules, and validation checks structure, obvious placeholders and likely secrets, not whether the content is useful. If one short hand-written file already works for you, you may not need it.
